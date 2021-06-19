@@ -1,0 +1,30 @@
+#ifndef division_H
+#define division_H
+
+#include <QtGui/QMainWindow>
+
+#include <QTableWidget>
+#include <QtGlobal>
+#include <QList>
+#include <QMap>
+#include <QVector>
+
+#include "reciprocal.h"
+
+class division : public QMainWindow
+{
+Q_OBJECT
+public:
+    division();
+    virtual ~division();
+private slots:
+    void run();
+    void showList(int row, int column);
+private:
+    const QVector<Reciprocal> divide();
+    const QMap<quint64,QList<Reciprocal> > countErrors(const QVector<Reciprocal>& recip);
+    QTableWidget* m_errorTable;
+    QMap<quint64, QList<Reciprocal> > m_errorCount;
+};
+
+#endif // division_H
