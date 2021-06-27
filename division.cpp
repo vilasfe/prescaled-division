@@ -1,10 +1,10 @@
 #include "division.h"
 
-#include <QtGui/QLabel>
-#include <QtGui/QMenu>
-#include <QtGui/QMenuBar>
-#include <QtGui/QAction>
-#include <QtGui/QProgressDialog>
+#include <QtWidgets/QLabel>
+#include <QtWidgets/QMenu>
+#include <QtWidgets/QMenuBar>
+#include <QtWidgets/QAction>
+#include <QtWidgets/QProgressDialog>
 
 #include <QApplication>
 #include <QDebug>
@@ -21,7 +21,7 @@ division::division()
     QStringList labels;
     labels << tr("error position") << tr("Count");
     m_errorTable->setHorizontalHeaderLabels(labels);
-    m_errorTable->horizontalHeader()->setResizeMode(0, QHeaderView::Stretch);
+    m_errorTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     m_errorTable->verticalHeader()->hide();
     m_errorTable->setShowGrid(true);
     connect(m_errorTable, SIGNAL(cellDoubleClicked(int,int)), this, SLOT(showList(int,int)));
@@ -134,4 +134,4 @@ const QMap<quint64,QList<Reciprocal> > division::countErrors(const QVector<Recip
   return errorCount;
 }
 
-#include "division.moc"
+// #include "division.moc"

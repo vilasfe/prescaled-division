@@ -21,7 +21,7 @@
 #ifndef RECIPLISTDIALOG_H
 #define RECIPLISTDIALOG_H
 
-#include <QtGui/qdialog.h>
+#include <QtWidgets/QDialog>
 #include <QList>
 #include <QTableWidget>
 
@@ -32,7 +32,7 @@ class RecipListDialog : public QDialog, private Ui::RecipListDialog
 {
   Q_OBJECT
   public:
-    RecipListDialog(QWidget* parent = 0, Qt::WindowFlags f = 0);
+    explicit RecipListDialog(QWidget* parent = 0, Qt::WindowFlags f = 0);
     void setList(const QList<Reciprocal>& rList);
 };
 

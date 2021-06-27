@@ -40,4 +40,4 @@ void RecipListDialog::setList(const QList< Reciprocal >& rList)
   errorTable->resizeColumnsToContents();
 }
 
-#include "reciplistdialog.moc"
+// #include "reciplistdialog.moc"

@@ -127,4 +127,4 @@ QVariant ReciprocalModel::headerData(int section, Qt::Orientation orientation, i
     return QString("Row %1").arg(section);
 }
 
-#include "reciprocalmodel.moc"
+// #include "reciprocalmodel.moc"

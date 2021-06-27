@@ -1,7 +1,7 @@
 #ifndef division_H
 #define division_H
 
-#include <QtGui/QMainWindow>
+#include <QtWidgets/QMainWindow>
 
 #include <QTableWidget>
 #include <QtGlobal>
