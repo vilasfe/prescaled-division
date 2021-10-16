@@ -32,7 +32,7 @@ class RecipListDialog : public QDialog, private Ui::RecipListDialog
 {
   Q_OBJECT
   public:
-    explicit RecipListDialog(QWidget* parent = 0, Qt::WindowFlags f = 0);
+    explicit RecipListDialog(QWidget* parent = 0, Qt::WindowFlags f = Qt::WindowFlags());
     void setList(const QList<Reciprocal>& rList);
 };
 
