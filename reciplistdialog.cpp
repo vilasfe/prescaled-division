@@ -36,8 +36,6 @@ RecipListDialog::RecipListDialog(QWidget* parent, Qt::WindowFlags f)
 
 void RecipListDialog::setList(const QList< Reciprocal >& rList)
 {
-  errorTable->setModel(new ReciprocalModel(rList));
+  errorTable->setModel(new ReciprocalModel(rList)); // NOLINT
   errorTable->resizeColumnsToContents();
 }
-
-// #include "reciplistdialog.moc"

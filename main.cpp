@@ -1,11 +1,11 @@
 #include <QtWidgets/QApplication>
-#include "division.h"
 
+#include "division.h"
 
 auto main(int argc, char** argv) -> int
 {
     QApplication app(argc, argv);
     division foo;
     foo.show();
-    return app.exec();
+    return QApplication::exec();
 }

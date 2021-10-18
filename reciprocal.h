@@ -27,7 +27,7 @@
 class Reciprocal
 {
   public:
-    Reciprocal();
+    Reciprocal() = default;
     explicit Reciprocal(quint64 y);
     
     /**
@@ -40,12 +40,12 @@ class Reciprocal
     /**
      * This function returns the lookup table for short reciprocals.
      */
-    static const QVector<quint64> oneOverTable();
+    static QVector<quint64> oneOverTable();
     
     /**
      * This function returns the lookup table for short reciprocals of squares.
      */
-    static const QVector<quint64> oneOverSquareTable();
+    static QVector<quint64> oneOverSquareTable();
     
     /**
      * This function returns the short reciprocal for Y, given by the lookup table.
@@ -84,14 +84,14 @@ class Reciprocal
   private:
     void initRecip(quint64 input);
     
-    quint64 m_y;
-    quint64 m_recipCPU;
-    quint64 m_recipCalc;
+    quint64 m_y {0};
+    quint64 m_recipCPU {0};
+    quint64 m_recipCalc {0};
     
-    quint64 m_y1;
-    qint64 m_y2;
-    qint64 m_y3;
-    qint64 m_y4;
+    quint64 m_y1 {0};
+    qint64 m_y2 {0};
+    qint64 m_y3 {0};
+    qint64 m_y4 {0};
 };
 
 #endif // RECIPROCAL_H

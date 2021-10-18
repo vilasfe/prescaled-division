@@ -64,11 +64,11 @@ class ReciprocalModel : public QAbstractListModel
       LastColumnMarker
     };
     
-    explicit ReciprocalModel(const QList<Reciprocal>& reciprocals, QObject* parent = 0);
-    int rowCount(const QModelIndex& parent = QModelIndex()) const;
-    int columnCount(const QModelIndex& parent = QModelIndex()) const;
-    QVariant data(const QModelIndex& index, int role) const;
-    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const;
+    explicit ReciprocalModel(QList<Reciprocal> reciprocals, QObject* parent = 0);
+    auto rowCount(const QModelIndex& parent = QModelIndex()) const -> int override;
+    auto columnCount(const QModelIndex& parent = QModelIndex()) const -> int override;
+    auto data(const QModelIndex& index, int role) const -> QVariant override;
+    auto headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const -> QVariant override;
   private:
     QList<Reciprocal> m_reciprocalList;
 };

@@ -22,73 +22,83 @@
 
 #include "reciprocalmodel.h"
 
-ReciprocalModel::ReciprocalModel(const QList<Reciprocal>& reciprocals, QObject* parent)
- : QAbstractListModel(parent), m_reciprocalList(reciprocals) {}
+ReciprocalModel::ReciprocalModel(QList<Reciprocal> reciprocals, QObject* parent)
+ : QAbstractListModel(parent), m_reciprocalList(std::move(reciprocals)) {}
  
-int ReciprocalModel::rowCount(const QModelIndex& parent) const
+auto ReciprocalModel::rowCount(const QModelIndex& parent) const -> int
 {
   Q_UNUSED(parent);
   return m_reciprocalList.count();
 }
 
-int ReciprocalModel::columnCount(const QModelIndex& parent) const
+auto ReciprocalModel::columnCount(const QModelIndex& parent) const -> int
 {
   Q_UNUSED(parent);
   return LastColumnMarker;
 }
 
-QVariant ReciprocalModel::data(const QModelIndex& index, int role) const
+auto ReciprocalModel::data(const QModelIndex& index, int role) const -> QVariant
 {
+  static constexpr unsigned BASE10 = 10;
+  static constexpr unsigned BASE16 = 16;
+
   if (!index.isValid())
+  {
     return QVariant();
+  }
   if (index.row() >= m_reciprocalList.size())
+  {
     return QVariant();
+  }
   if (role == Qt::DisplayRole) {
     Reciprocal i = m_reciprocalList.at(index.row());
     quint64 y = i.input();
     switch (index.column()) {
       case Input:
-	return QString::number(y,16);
+	return QString::number(y, BASE16);
 	break;
       case InputFloat:
-	return QString("%1").arg(*reinterpret_cast<double*>(&y));
+	return QString("%1").arg(*reinterpret_cast<double*>(&y)); // NOLINT
 	break;
       case Rho:
-	return QString::number(i.rho(y),10);
+	return QString::number(Reciprocal::rho(y),BASE10);
 	break;
       case CPU:
-	return QString::number(i.cpuRecip(),16);
+	return QString::number(i.cpuRecip(),BASE16);
 	break;
       case Algorithm:
-	return QString::number(i.recip(),16);
+	return QString::number(i.recip(),BASE16);
 	break;
       case Y1:
-	return QString::number(i.y1(),16);
+	return QString::number(i.y1(),BASE16);
 	break;
       case Y2:
-	return QString::number(i.y2(),16);
+	return QString::number(i.y2(),BASE16);
 	break;
       case Y3:
-	return QString::number(i.y3(),16);
+	return QString::number(i.y3(),BASE16);
 	break;
       case Y4:
-	return QString::number(i.y4(),16);
+	return QString::number(i.y4(),BASE16);
 	break;
       case AllButLast:
-	return QString::number((i.y1()+i.y2()+i.y3()),16);
+	return QString::number((i.y1()+i.y2()+i.y3()),BASE16);
 	break;
       default:
 	return QVariant();
 	break;
     }
-  } else
+  } else {
     return QVariant();
+  }
 }
 
-QVariant ReciprocalModel::headerData(int section, Qt::Orientation orientation, int role) const
+auto ReciprocalModel::headerData(int section, Qt::Orientation orientation, int role) const -> QVariant
 {
   if (role != Qt::DisplayRole)
+  {
     return QVariant();
+  }
   if (orientation == Qt::Horizontal) {
     switch (section) {
       case Input:
@@ -121,10 +131,13 @@ QVariant ReciprocalModel::headerData(int section, Qt::Orientation orientation, i
       case AllButLast:
 	return tr("y1+y2+y3");
 	break;
+      default:
+        return QString("Column %1").arg(section);
+        break;
     }
-    return QString("Column %1").arg(section);
-  } else
+  } else {
     return QString("Row %1").arg(section);
+  }
 }
 
 // #include "reciprocalmodel.moc"

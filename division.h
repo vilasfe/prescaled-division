@@ -21,8 +21,8 @@ private slots:
     void run();
     void showList(int row, int column);
 private:
-    const QVector<Reciprocal> divide();
-    const QMap<quint64,QList<Reciprocal> > countErrors(const QVector<Reciprocal>& recip);
+    auto divide() -> QVector<Reciprocal>;
+    auto countErrors(const QVector<Reciprocal>& recip) -> QMap<quint64,QList<Reciprocal> >;
     QTableWidget* m_errorTable;
     QMap<quint64, QList<Reciprocal> > m_errorCount;
 };
