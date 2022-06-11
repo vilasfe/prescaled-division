@@ -81,7 +81,7 @@ auto division::divide() -> QVector< Reciprocal >
 {
   static constexpr unsigned long long ZERO_EXPONENT = 0x3FF0000000000000ULL;
   static constexpr unsigned long long TWENTYTHREE = 23ULL;
-  static constexpr unsigned long long DOUBLE_SIGNIFICAND = 53ULL;
+  static constexpr unsigned long long DOUBLE_SIGNIFICAND = 52ULL;
 
   quint64 progressMax = 1U << TWENTYTHREE;
   //progressMax = 8;
